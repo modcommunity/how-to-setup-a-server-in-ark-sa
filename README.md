@@ -29,6 +29,7 @@ We cover Windows properly, then the Proton route for Linux with `apt` and `dnf` 
 * [Adding Mods](#adding-mods)
 * [Updating The Server](#updating-the-server)
 * [Troubleshooting](#troubleshooting)
+* [Managing Your Server With The GameSpice App (Experimental)](#managing-your-server-with-the-gamespice-app-experimental)
 * [Conclusion](#conclusion)
 * [See Also](#see-also)
 
@@ -361,7 +362,7 @@ Turn it on with these `?` options:
 
 Forward TCP 27020 to use RCON from outside your network, and only do that if you understand the exposure.
 
-**NOTE** - Our own [TMC App](https://moddingcommunity.com/tmc-app) has RCON built in, with full command history and logging, commands sent to several servers at once, and commands scheduled for later. It also has a server browser with real-time latency and status graphs. If you are running more than one ARK server it is worth a look, with one caveat: **it is in very early development** and its README says as much, so treat it as partially tested. Trying it and telling us what broke is the most useful thing anyone can do for it at this stage. It is open source under GPL-3.0 at [github.com/modcommunity/tmc-app](https://github.com/modcommunity/tmc-app), and bug reports and feature requests are welcome in [the issue tracker](https://github.com/modcommunity/tmc-app/issues).
+**NOTE** - The experimental [GameSpice App](#managing-your-server-with-the-gamespice-app-experimental) can send RCON commands to several servers at once, with history and scheduling, and has a server browser with live latency. It is partially tested, so treat it as an extra, not a replacement.
 
 ## Adding Mods
 ASA mods come from [CurseForge](https://www.curseforge.com/ark-survival-ascended), not Steam Workshop, and they are added with `-mods=` using CurseForge **Project IDs**:
@@ -416,6 +417,27 @@ Mods update themselves on the next server start, so there is nothing extra to do
 
 **Can I run the ASE server on Linux natively?** Yes, and that is a genuine difference between the two games. ASE supports Linux natively and needs glibc 2.17 or newer. ASA does not.
 
+## Managing Your Server With The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform (games, mods, servers and addons), and the [GameSpice App](https://gamespice.net/app) is its desktop home for Windows, Linux and macOS. The source is on [GitHub](https://github.com/gamespice-platform/app) under GPL-3.0.
+
+**EXPERIMENTAL** - The app is partially tested and only some games have been tried. Use it next to your usual tools, not instead of them.
+
+**Install** - On Linux, run this (no root needed). On Windows and macOS, download the installer from the [releases page](https://github.com/gamespice-platform/app/releases).
+
+```bash
+curl -fsSL https://gamespice.net/install.sh | sh
+```
+
+| Feature | What it does for this server |
+| ------- | ---- |
+| Server browser | Shows players and latency measured from your own machine, with live status graphs. |
+| RCON | Remote console with command history and logging, commands to several servers at once, and scheduled commands. ARK's RCON (the `RCONEnabled` and `RCONPort` options above) is Source-style, which the app speaks, but we have not tested it against ASA. |
+| Mods | ARK: Survival Ascended is **not in the app's supported list yet** (adding a game is four small JSON files). The server downloads its own mods through `-mods=`, so there is nothing for the app to do there. |
+
+It is most useful if you run more than one server, since commands can go to several at once. Add your server's address and RCON port in the app, using the `ServerAdminPassword` as the RCON password.
+
+Found a bug? Please report it in the [issue tracker](https://github.com/gamespice-platform/app/issues).
+
 ## Conclusion
 An ASA server is mostly a memory and syntax problem. Pull app **2430930** with SteamCMD, install the VC++ and DirectX runtimes, and build a command line that puts `?ServerAdminPassword=` last in the `?` chain and uses `-port=` with a hyphen.
 
@@ -428,7 +450,7 @@ The two things to check before committing: you have the RAM, since an empty Isla
 * [Official ARK Discord](https://discord.com/invite/playascended)
 * [SteamCMD documentation](https://developer.valvesoftware.com/wiki/SteamCMD)
 * [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom) - The Proton build most Linux ASA hosts use.
-* [TMC App](https://github.com/modcommunity/tmc-app) - Our own server browser with live latency graphs, plus RCON with history, multi-server commands and scheduling. Open source under GPL-3.0 and in very early development, so feedback is welcome.
+* [GameSpice App](https://gamespice.net/app) - Our own open source app, with a server browser showing live latency, plus RCON with history, multi-server commands and scheduling. Experimental and partially tested, so feedback is welcome.
 
 We keep this guide as current as we can, but ARK changes regularly and the Linux situation in particular moves with the community tooling. If an instruction here no longer matches what you are seeing, please report it or open a [pull request](https://github.com/modcommunity/how-to-setup-a-server-in-ark-sa/pulls) on this guide's GitHub repository.
 
